@@ -28,8 +28,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * This class allows a username and password to login to salesforce and retrieve an access token for
- * authentication.
+ * This class allows a client id and client secret to login to salesforce using the OAuth2 client
+ * credentials flow and retrieve an access token for authentication.
  */
 public class Oauth2Login {
   private static final Logger LOGGER = LoggerFactory.getLogger(Oauth2Login.class);
@@ -64,11 +64,12 @@ public class Oauth2Login {
   }
 
   /**
-   * Gets an access token from salesforce for authentication using the username password oauth2 flow
+   * Gets an access token from salesforce for authentication using the client credentials OAuth2
+   * flow
    *
-   * @param clientId Specifies the clientId that is configured in Salesforce for Oauth
+   * @param clientId Specifies the clientId that is configured in Salesforce for OAuth2
    *     authentication
-   * @param clientSecret Specifies the client Secret that is configured in Salesforce for Oauth
+   * @param clientSecret Specifies the client Secret that is configured in Salesforce for OAuth2
    *     authentication
    * @return Access Token for the Salesforce organization
    */
