@@ -18,8 +18,8 @@ package io.aiven.kafka.connect.salesforce.common.auth.credentials;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
- * This is a POJO for receiving an authentication response from salesforce in the username-password
- * oauth2 flow.
+ * This is a POJO for receiving an authentication response from salesforce in the client credentials
+ * OAuth2 flow.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Oauth2Credentials {

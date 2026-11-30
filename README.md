@@ -36,6 +36,25 @@ Overview
 * Java 17
 * Maven
 
+## Authentication
+
+The connectors authenticate with Salesforce using the OAuth 2.0 **client credentials flow**. This is the only supported OAuth flow. See the Salesforce documentation for [all available OAuth authorization flows](https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_flows_ca.htm&language=en_US) and the [client credentials flow](https://help.salesforce.com/s/articleView?language=en_US&id=sf.remoteaccess_oauth_client_credentials_flow.htm) in particular.
+
+| Configuration key | Description |
+|---|---|
+| `salesforce.client.id` | The Consumer Key of the Salesforce Connected App or External Client App. |
+| `salesforce.client.secret` | The Consumer Secret of the Salesforce Connected App or External Client App. |
+| `salesforce.oauth.uri` | The OAuth token endpoint for your organization, for example `https://<MyDomain>.my.salesforce.com/services/oauth2/token`. Must use `https://`. |
+| `salesforce.uri` | The Salesforce domain URI used for Bulk API requests. |
+
+Salesforce setup requirements:
+
+ - The app must have the client credentials flow enabled. New integrations should use an External Client App, because creation of new Connected Apps is disabled by default since Salesforce Spring '26. Existing Connected Apps continue to work.
+ - An execution ("Run As") user must be assigned to the app. For an External Client App, enable the flow and select the user in the app's Policies settings. The user must have the API Only User permission. All API calls are made with this user's permissions, so use a dedicated integration user with a scoped permission set.
+ - The token endpoint must be your organization's My Domain URL. `login.salesforce.com` and `test.salesforce.com` are not supported for this flow.
+
+Internally, the connector requests an access token with the client id and secret and sends it as a Bearer token on all API requests.
+
 ## Documentation
 
 Documentation for this project can be found at https://aiven-open.github.io/salesforce-connector-for-apache-kafka.  Documentation can be generated from source by executing: `mvn site site:stage`.  The documentation will then be found in `/target/staging`.

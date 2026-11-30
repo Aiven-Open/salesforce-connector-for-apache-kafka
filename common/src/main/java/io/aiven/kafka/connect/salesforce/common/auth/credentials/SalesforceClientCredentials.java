@@ -16,8 +16,9 @@
 package io.aiven.kafka.connect.salesforce.common.auth.credentials;
 
 /**
- * Client credentials body for authenticating with salesforce The toString() method provides the
- * appropriately formatted bod to be used with application/www-x-form-urlencoded
+ * Client credentials body for authenticating with salesforce using the OAuth2 client credentials
+ * flow. The toFormUrlEncodedFormat() method provides the appropriately formatted body to be used
+ * with application/x-www-form-urlencoded
  */
 public class SalesforceClientCredentials {
 
@@ -39,7 +40,7 @@ public class SalesforceClientCredentials {
   }
 
   /**
-   * Returns the client id that is being used for authenticatoin
+   * Returns the client id that is being used for authentication
    *
    * @return the client Id
    */

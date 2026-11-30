@@ -82,7 +82,7 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
   /** The salesforce organization uri for Bulk Api and pub sub queries */
   private static final String SALESFORCE_URI = "salesforce.uri";
 
-  /** The salesforce OAUTH organization uri for password */
+  /** The salesforce OAuth2 token endpoint uri used for the client credentials flow */
   private static final String SALESFORCE_OAUTH_URI = "salesforce.oauth.uri";
 
   /**
@@ -185,7 +185,7 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
             .validator(null)
             .importance(ConfigDef.Importance.MEDIUM)
             .documentation(
-                "Salesforce client id that is used to authenticate over oauth with the api.")
+                "Salesforce client id that is used to authenticate over OAuth2 with the api.")
             .width(ConfigDef.Width.NONE)
             .build());
 
@@ -198,7 +198,7 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
             .validator(null)
             .importance(ConfigDef.Importance.MEDIUM)
             .documentation(
-                "Salesforce client secret that is used to authenticate over oauth with the api.")
+                "Salesforce client secret that is used to authenticate over OAuth2 with the api.")
             .width(ConfigDef.Width.NONE)
             .build());
 
@@ -223,7 +223,7 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
             .validator(new ConfigDef.NonEmptyString())
             .importance(ConfigDef.Importance.MEDIUM)
             .documentation(
-                "Salesforce oauth uri that is used to authenticate over oauth with the api, this is a uri specific to your organization and domain supplied by Salesforce.")
+                "Salesforce OAuth2 uri that is used to authenticate over OAuth2 with the api, this is a uri specific to your organization and domain supplied by Salesforce.")
             .width(ConfigDef.Width.NONE)
             .build());
 
@@ -277,18 +277,18 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
   }
 
   /**
-   * Client Id used for Oauth configuration Also called the Client Key in Salesforce
+   * Client Id used for OAuth2 configuration Also called the Client Key in Salesforce
    *
-   * @return The Oauth Salesforce client Id
+   * @return The OAuth2 Salesforce client Id
    */
   public String getOauthClientId() {
     return dataAccess.getPassword(SALESFORCE_CLIENT_ID).value();
   }
 
   /**
-   * Client Secret used for Oauth configuration
+   * Client Secret used for OAuth2 configuration
    *
-   * @return The Oauth Salesforce client secret
+   * @return The OAuth2 Salesforce client secret
    */
   public String getOauthClientSecret() {
     return dataAccess.getPassword(SALESFORCE_CLIENT_SECRET).value();
@@ -325,7 +325,7 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
    * The specific Salesforce uri used for all requests including authentication and submitting
    * queries
    *
-   * @return The target Salesforce OAUTH Uri
+   * @return The target Salesforce OAuth2 Uri
    */
   public String getSalesforceOauthUri() {
     return dataAccess.getString(SALESFORCE_OAUTH_URI);
@@ -376,9 +376,9 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
     }
 
     /**
-     * Set the Client Id used for Oauth configuration
+     * Set the Client Id used for OAuth2 configuration
      *
-     * @param clientId The clientId used for Oauth configuration
+     * @param clientId The clientId used for OAuth2 configuration
      * @return this
      */
     public Setter oauthClientId(String clientId) {
@@ -386,7 +386,7 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
     }
 
     /**
-     * Set the Client Secret used for Oauth configuration
+     * Set the Client Secret used for OAuth2 configuration
      *
      * @param clientSecret the client secret used for authentication
      * @return this
@@ -431,7 +431,7 @@ public final class SalesforceCommonConfigFragment extends ConfigFragment {
      * Set the specific Salesforce uri used for all requests including authentication and submitting
      * queries
      *
-     * @param salesforceOauthUri A string representation of the oauth uri to use with Salesforce
+     * @param salesforceOauthUri A string representation of the OAuth2 uri to use with Salesforce
      * @return this
      */
     public Setter oauthUri(String salesforceOauthUri) {
